@@ -8,6 +8,9 @@ services:
       POSTGRES_DB: contenedores_bd
       POSTGRES_USER: grupo89_backend
       POSTGRES_PASSWORD: grupo89_backend
+      TZ: America/Argentina/Buenos_Aires
+      PGTZ: America/Argentina/Buenos_Aires
+
     ports:
       - "5432:5432"
     volumes:
