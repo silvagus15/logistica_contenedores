@@ -9,6 +9,11 @@ spring:
     url: jdbc:postgresql://localhost:5432/contenedores_bd
     username: grupo89_backend
     password: grupo89_backend
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      data-source-properties:
+        TimeZone: UTC
 
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
