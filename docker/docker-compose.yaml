@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  postgres-db:
+    image: postgres:15
+    container_name: postgres-contenedores
+    environment:
+      POSTGRES_DB: contenedores_bd
+      POSTGRES_USER: grupo89_backend
+      POSTGRES_PASSWORD: grupo89_backend
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grupo89_backend -d contenedores_bd"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    container_name: keycloak-contenedores
+    depends_on:
+      - postgres-db
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres-db:5432/contenedores_bd
+      KC_DB_USERNAME: grupo89_backend
+      KC_DB_PASSWORD: grupo89_backend
+
+      KC_HOSTNAME: localhost
+    command: ["start-dev", "--http-port=9090"]
+    ports:
+      - "9090:9090"
+
+volumes:
+  postgres-data:

@@ -1,0 +1,29 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ms-camiones
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/contenedores_bd
+    username: grupo89_backend
+    password: grupo89_backend
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/contenedores
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
