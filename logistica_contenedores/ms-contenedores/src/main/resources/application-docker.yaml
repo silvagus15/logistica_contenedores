@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ms-contenedores
+
+  datasource:
+    url: jdbc:postgresql://postgres-db:5432/contenedores_bd?options=-c%20TimeZone=UTC
+    username: grupo89_backend
+    password: grupo89_backend
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 5
+      connection-init-sql: SET TIME ZONE 'UTC'
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://keycloak:9090/realms/contenedores/protocol/openid-connect/certs
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

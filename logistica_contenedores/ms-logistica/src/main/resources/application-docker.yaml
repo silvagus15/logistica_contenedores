@@ -1,0 +1,54 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: ms-logistica
+
+  datasource:
+    url: jdbc:postgresql://postgres-db:5432/contenedores_bd?options=-c%20TimeZone=UTC
+    username: grupo89_backend
+    password: grupo89_backend
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 5
+      connection-init-sql: SET TIME ZONE 'UTC'
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://keycloak:9090/realms/contenedores/protocol/openid-connect/certs
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logistica:
+  google-maps-key: ${GOOGLE_MAPS_KEY:FAKE_KEY}
+
+# Configuración de microservicios
+microservices:
+  ms-camiones:
+    url: ${MS_CAMIONES_URL:http://ms-camiones:8083}
+  ms-contenedores:
+    url: ${MS_CONTENEDORES_URL:http://ms-contenedores:8082}
+  ms-clientes:
+    url: ${MS_CLIENTES_URL:http://ms-clientes:8081}
+
+# Parámetros de negocio
+negocio:
+  tarifa-base-km: ${TARIFA_BASE_KM:150.0}
+  factor-peso: ${FACTOR_PESO:1.2}
+  factor-volumen: ${FACTOR_VOLUMEN:1.5}

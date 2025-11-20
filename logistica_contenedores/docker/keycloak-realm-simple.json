@@ -1,0 +1,101 @@
+{
+  "realm": "contenedores",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "rememberMe": true,
+  "accessTokenLifespan": 3600,
+  "clients": [
+    {
+      "clientId": "logistica-app",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "protocol": "openid-connect",
+      "attributes": {
+        "post.logout.redirect.uris": "*",
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "OPERADOR",
+        "description": "Operador del sistema logístico"
+      },
+      {
+        "name": "CLIENTE",
+        "description": "Cliente que solicita transporte"
+      },
+      {
+        "name": "TRANSPORTISTA",
+        "description": "Transportista que realiza entregas"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "operador",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Usuario",
+      "lastName": "Operador",
+      "email": "operador@logistica.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "operador123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["OPERADOR"],
+      "requiredActions": []
+    },
+    {
+      "username": "cliente",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Usuario",
+      "lastName": "Cliente",
+      "email": "cliente@logistica.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cliente123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["CLIENTE"],
+      "requiredActions": []
+    },
+    {
+      "username": "transportista",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Usuario",
+      "lastName": "Transportista",
+      "email": "transportista@logistica.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "transportista123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["TRANSPORTISTA"],
+      "requiredActions": []
+    }
+  ]
+}

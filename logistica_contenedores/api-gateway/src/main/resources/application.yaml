@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+        routes:
+          - id: clientes
+            uri: http://localhost:8081
+            predicates:
+              - Path=/clientes/**
+
+          - id: contenedores
+            uri: http://ms-contenedores:8082
+            predicates:
+              - Path=/contenedores/**
+
+          - id: camiones
+            uri: http://ms-camiones:8083
+            predicates:
+              - Path=/camiones/**
+
+          - id: logistica
+            uri: http://localhost:8084
+            predicates:
+              - Path=/logistica/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/contenedores

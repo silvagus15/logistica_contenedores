@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: clientes
+          uri: http://ms-clientes:8081
+          predicates:
+            - Path=/clientes/**
+
+        - id: contenedores
+          uri: http://ms-contenedores:8082  # <--- ¡CORREGIDO! (Es el 8082)
+          predicates:
+            - Path=/contenedores/**
+
+        - id: camiones
+          uri: http://ms-camiones:8083      # <--- ¡CORREGIDO! (Es el 8083)
+          predicates:
+            - Path=/camiones/**
+
+        - id: logistica
+          uri: http://ms-logistica:8084
+          predicates:
+            - Path=/api/solicitudes/**, /solicitudes/**, /tramos/**, /rutas/**, /geo/**, /asignaciones/**, /distancias/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI}
